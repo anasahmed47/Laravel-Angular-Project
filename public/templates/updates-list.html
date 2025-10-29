@@ -1,0 +1,31 @@
+<div class="bg-white shadow-md rounded-lg p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h1 class="text-2xl font-semibold text-gray-900">📅 Daily Updates</h1>
+      <a href="/daily-updates/create"
+         class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700 transition">
+        + New Update
+      </a>
+    </div>
+    <hr class="mb-4">
+  
+    <div ng-if="vm.loading" class="text-gray-500 text-center py-6">Loading updates...</div>
+    <div ng-if="!vm.loading && vm.updates.length === 0" class="text-gray-500 text-center py-6">
+      No updates found.
+    </div>
+  
+    <div ng-repeat="u in vm.updates track by u.id"
+         class="border border-gray-200 bg-gray-50 rounded-lg p-4 mb-4 shadow-sm hover:shadow transition">
+      <h3 class="text-lg font-medium text-gray-800 flex justify-between items-center">
+        <a href="/daily-updates/view/{{u.id}}" class="hover:text-blue-600">
+          {{ u.date | date:'dd MMM yyyy' }}
+        </a>
+        <span class="text-sm text-gray-500">{{ u.total_hours || '—' }} hrs</span>
+      </h3>
+  
+      <div class="mt-2 space-x-3 text-sm">
+        <a href="/daily-updates/edit/{{u.id}}" class="text-blue-600 hover:underline">Edit</a>
+        <a href="" ng-click="vm.delete(u)" class="text-red-600 hover:underline">Delete</a>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,101 @@
+<div class="bg-white shadow-md rounded-lg p-6 space-y-6">
+    <h1 class="text-2xl font-semibold text-gray-900 border-b pb-3" ng-if="!vm.isEditing">
+      ✏️ Create Daily Update
+    </h1>
+    <h1 class="text-2xl font-semibold text-gray-900 border-b pb-3" ng-if="vm.isEditing">
+      🛠 Edit Daily Update
+    </h1>
+  
+    <form ng-submit="vm.save()" class="space-y-6">
+      <!-- Date & Hours -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+          <input type="date"
+                 ng-model="vm.update.date"
+                 required
+                 class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+        </div>
+  
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Total Hours</label>
+          <input type="text"
+                 ng-model="vm.update.total_hours"
+                 placeholder="e.g. 6"
+                 class="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+        </div>
+      </div>
+  
+      <!-- Groups -->
+      <div class="border-t pt-4">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="text-lg font-medium text-gray-900">Groups</h2>
+          <button type="button"
+                  ng-click="vm.addGroup()"
+                  class="bg-blue-600 text-white px-3 py-1.5 rounded hover:bg-blue-700 transition">
+            + Add Group
+          </button>
+        </div>
+  
+        <div ng-repeat="g in vm.update.groups track by $index"
+             class="border border-gray-200 bg-gray-50 rounded-lg p-4 mb-4 shadow-sm space-y-3">
+          <div class="flex justify-between items-center">
+            <h3 class="font-semibold text-gray-800">Group {{$index + 1}}</h3>
+            <div class="space-x-1">
+              <button type="button" ng-click="vm.moveUp($index)" class="text-gray-500 hover:text-blue-600">↑</button>
+              <button type="button" ng-click="vm.moveDown($index)" class="text-gray-500 hover:text-blue-600">↓</button>
+              <button type="button" ng-click="vm.removeGroup($index)" class="text-red-600 hover:text-red-700">✕</button>
+            </div>
+          </div>
+  
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input ng-model="g.title"
+                   placeholder="Group title (e.g. SSO Module)"
+                   class="border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                   required />
+            <input ng-model="g.hours"
+                   placeholder="Hours (e.g. 2 hours)"
+                   class="border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </div>
+  
+          <div class="space-y-2">
+            <ul class="space-y-2">
+              <li ng-repeat="t in g.tasks track by $index" class="flex gap-2 items-center">
+                <input ng-model="g.tasks[$index]"
+                       placeholder="Task description"
+                       class="flex-grow border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <button type="button" ng-click="g.tasks.splice($index,1)"
+                        class="text-sm text-red-600 hover:text-red-700">✕</button>
+              </li>
+            </ul>
+            <button type="button"
+                    ng-click="g.tasks.push('')"
+                    class="text-sm text-blue-600 hover:underline">
+              + Add Task
+            </button>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center gap-3 pt-4 border-t">
+        <button type="submit"
+                class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
+          💾 Save
+        </button>
+        <a href="/daily-updates"
+           class="text-gray-600 hover:text-gray-800">Cancel</a>
+        <button type="button"
+                ng-click="vm.generate()"
+                class="border border-gray-400 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-100 transition">
+          ⚡ Generate Summary
+        </button>
+      </div>
+    </form>
+  
+    <div ng-if="vm.output" class="mt-6 bg-gray-50 border border-gray-200 p-4 rounded-md">
+      <h3 class="font-medium text-gray-800 mb-2">Generated Summary</h3>
+      <pre class="whitespace-pre-wrap text-sm text-gray-700">{{ vm.output }}</pre>
+    </div>
+  </div>
+  
